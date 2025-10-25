@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hexagonal Physics Simulation</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="canvas-container" id="canvas-container"></div>
+
+        <div class="controls-panel">
+            <div class="header">
+                <h1>Hexagonal Physics Simulation</h1>
+                <div class="fps-counter">FPS: <span id="fps">0</span></div>
+            </div>
+
+            <div class="button-group">
+                <button id="startPauseBtn" class="btn btn-primary">Pause</button>
+                <button id="resetBtn" class="btn btn-secondary">Reset</button>
+            </div>
+
+            <div class="controls-grid">
+                <div class="control-group">
+                    <label for="numSpheres">Number of Spheres: <span id="numSpheresValue">50</span></label>
+                    <input type="range" id="numSpheres" min="1" max="200" value="50" step="1">
+                </div>
+
+                <div class="control-group">
+                    <label for="sphereSize">Sphere Size: <span id="sphereSizeValue">8</span>px</label>
+                    <input type="range" id="sphereSize" min="1" max="30" value="8" step="1">
+                </div>
+
+                <div class="control-group toggle-group">
+                    <label for="variableMass">Variable Sphere Mass</label>
+                    <label class="toggle">
+                        <input type="checkbox" id="variableMass" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="control-group">
+                    <label for="wallBounce">Wall Bounciness: <span id="wallBounceValue">0.85</span></label>
+                    <input type="range" id="wallBounce" min="0" max="1" value="0.85" step="0.01">
+                </div>
+
+                <div class="control-group">
+                    <label for="sphereBounce">Sphere Bounciness: <span id="sphereBounceValue">0.90</span></label>
+                    <input type="range" id="sphereBounce" min="0" max="1" value="0.90" step="0.01">
+                </div>
+
+                <div class="control-group">
+                    <label for="gravity">Gravity Strength: <span id="gravityValue">2.0</span></label>
+                    <input type="range" id="gravity" min="0" max="10" value="2" step="0.1">
+                </div>
+
+                <div class="control-group">
+                    <label for="friction">Friction: <span id="frictionValue">0.01</span></label>
+                    <input type="range" id="friction" min="0" max="1" value="0.01" step="0.01">
+                </div>
+
+                <div class="control-group">
+                    <label for="airResistance">Air Resistance: <span id="airResistanceValue">0.001</span></label>
+                    <input type="range" id="airResistance" min="0" max="1" value="0.001" step="0.001">
+                </div>
+
+                <div class="control-group">
+                    <label for="rotationSpeed">Rotation Speed: <span id="rotationSpeedValue">0.5</span> rad/s</label>
+                    <input type="range" id="rotationSpeed" min="-5" max="5" value="0.5" step="0.1">
+                </div>
+
+                <div class="control-group">
+                    <label for="velocityMultiplier">Initial Velocity: <span id="velocityMultiplierValue">2.0</span></label>
+                    <input type="range" id="velocityMultiplier" min="0" max="5" value="2" step="0.1">
+                </div>
+
+                <div class="control-group toggle-group">
+                    <label for="enableTrails">Enable Trails</label>
+                    <label class="toggle">
+                        <input type="checkbox" id="enableTrails">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="control-group">
+                    <label for="borderThickness">Border Thickness: <span id="borderThicknessValue">3</span>px</label>
+                    <input type="range" id="borderThickness" min="1" max="10" value="3" step="1">
+                </div>
+
+                <div class="control-group color-group">
+                    <label for="bgColor">Background Color</label>
+                    <input type="color" id="bgColor" value="#1a1a1a">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="sketch.js"></script>
+</body>
+</html>
